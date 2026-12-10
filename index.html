@@ -263,7 +263,7 @@ html.in-admin #docban{display:none}
 .mdi{display:inline-flex;align-items:center;gap:3px;margin-inline-start:6px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;vertical-align:middle}.mdi.ok{background:#e8f6ee;color:#0a7a3d}.mdi.no{background:#fdecee;color:#c10019}
 .agcl{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);display:block}.agcl h4{margin:0 0 10px;font-size:15px}.agcl ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ckli{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.ckli label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;flex:1;min-width:0}
-.ckli input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:26px;height:26px;margin:0;border-radius:7px;border:2px solid #b9bcbf;background:#fff;display:grid;place-items:center;cursor:pointer;transition:all .15s}.ckbx{display:none}
+.ckli input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:26px;height:26px;margin:0;border-radius:7px;border:2px solid #b9bcbf;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease}.ckbx{display:none}
 .ckli input[type=checkbox]:checked{background:#0a7a3d;border-color:#0a7a3d}.ckli input[type=checkbox]:checked::after{content:"✓";color:#fff;font-weight:800;font-size:15px;line-height:1}.ckli input[type=checkbox]:focus-visible{box-shadow:0 0 0 3px rgba(10,122,61,.25)}.ckli input:disabled{background:#f1f1f1;cursor:not-allowed}.ckli{cursor:pointer;user-select:none}
 .ckli:has(input:checked){border-color:#bfe3cd;background:#f3fbf6}.ckli.dis{opacity:.75}.ckli.dis label{cursor:not-allowed}
 .ckt{display:grid;gap:3px}.ckt b{font-size:14px}.ckt small{font-size:12.5px;color:var(--mute);line-height:1.5}
@@ -274,7 +274,7 @@ html.in-admin #docban{display:none}
 .agver{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--stone);color:var(--ink);white-space:nowrap}
 .agsteps{list-style:none;margin:0;padding:10px 20px;display:flex;gap:8px;border-bottom:1px solid var(--line);background:var(--bg)}
 .agsteps li{flex:1;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--mute);position:relative}.agsteps li+li::before{content:"";position:absolute;inset-inline-end:calc(100% + 4px);top:50%;width:0}
-.agsteps i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:var(--stone);color:var(--mute);flex:none;transition:all .2s}
+.agsteps i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;background:var(--stone);color:var(--mute);flex:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s var(--eo)}
 .agsteps li.on{color:var(--ink)}.agsteps li.on i{background:#1f1f1f;color:#fff}
 .agsteps li:not(:last-child)::after{content:"";flex:1;height:2px;border-radius:2px;background:var(--line)}.agsteps li.on:not(:last-child)::after{background:#1f1f1f}
 .aghero{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
@@ -1171,6 +1171,44 @@ footer{background:var(--stone);border-top:1px solid var(--line);padding-block:44
 .card .bd{padding:14px 16px 16px;gap:7px}
 .card h3{font-size:17px;line-height:1.35}
 @media(max-width:560px){.rail .card{flex-basis:min(332px,84vw);width:min(332px,84vw)}}
+/* ===== polish layer (Emil + Impeccable pass) ===== */
+:root{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.ah h1{text-wrap:balance}
+p,li,.lead{text-wrap:pretty}
+.kpi b,.adkp b,.adst b,.pr,.cdc,table td,table th,[class*="price"],.tot,.sum b{font-variant-numeric:tabular-nums}
+/* press feedback: every button answers the touch */
+.btn,button,[role=button],.chip,.tab,.tabs button,[data-at],[data-c]{transition:transform .16s var(--eo),background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,opacity .2s ease}
+.btn:active,button:active:not(:disabled),[role=button]:active,.chip:active,[data-c]:active{transform:scale(.97)}
+button:disabled,.btn[disabled]{cursor:not-allowed}
+/* keyboard focus: visible ring, never on mouse click */
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.btn:focus-visible{outline-offset:3px}
+/* hover only where there is a pointer: no sticky lifts on phones */
+@media (hover:none){
+ .card:hover .img>*:first-child,.dest:hover svg,.dest:hover img,.mos .img:hover img,.mmct:hover img{transform:none}
+ .wf:hover,.adkp:hover,.adst:hover,.arc:hover{transform:none;box-shadow:none}
+}
+/* smoother, consistent motion on lifts and zooms */
+.card .img>*:first-child,.dest svg,.dest img,.mos .img img,.mmct img{transition:transform .5s var(--eo)}
+.wf,.adkp,.adst,.arc{transition:transform .25s var(--eo),box-shadow .25s var(--eo)}
+/* hairline edge on photos so light images don't bleed into the page */
+.card .img,.mos .img,.dest{position:relative}
+.card .img::after,.mos .img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);pointer-events:none}
+/* dialogs enter instead of popping */
+@keyframes ahIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.dmbox,.pop>*,#ahwel>div{animation:ahIn .28s var(--eo) both}
+.scrim{transition:opacity .25s var(--eo)}
+.toast{transition:opacity .25s var(--eo),translate .3s var(--eo)}
+/* iOS: no zoom when focusing a field */
+@media (max-width:768px){input,select,textarea{font-size:16px!important}}
+/* tap targets on touch */
+@media (pointer:coarse){.btn.sm,button.sm{min-height:44px}}
+/* respect reduced motion */
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 <footer><div class="wrap">
   <div class="fcols">
