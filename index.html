@@ -1171,6 +1171,7 @@ footer{background:var(--stone);border-top:1px solid var(--line);padding-block:44
 .card .bd{padding:14px 16px 16px;gap:7px}
 .card h3{font-size:17px;line-height:1.35}
 @media(max-width:560px){.rail .card{flex-basis:min(332px,84vw);width:min(332px,84vw)}}
+
 /* ===== polish layer (Emil + Impeccable pass) ===== */
 :root{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -1209,6 +1210,146 @@ button:disabled,.btn[disabled]{cursor:not-allowed}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* ===== admin v3: app shell redesign ===== */
+body.in-admin header.top,body.in-admin footer,body.in-admin .adslot{display:none!important}
+body.in-admin{background:#f5f5f3}
+body.in-admin #v-admin{--a-bg:#f5f5f3;--a-card:#fff;--a-bd:#e7e5e0;--a-bd2:#f0eee9;--a-ink:#18181b;--a-mute:#6c6c72;--a-soft:#9a9aa0;--a-hov:#f7f7f5;--a-red:#e5001e;--a-sh:0 1px 2px rgb(24 24 27/.04),0 1px 3px rgb(24 24 27/.04);--a-sh2:0 12px 32px -12px rgb(24 24 27/.18),0 2px 6px rgb(24 24 27/.06)}
+body.in-admin .adw{grid-template-columns:256px minmax(0,1fr);min-height:100vh;background:var(--a-bg)}
+/* sidebar */
+body.in-admin .adside{position:sticky;top:0;height:100vh;padding:18px 12px 14px;gap:6px;background:#111214;color:#a5a7ad;border:0}
+body.in-admin .adbr{display:flex;align-items:center;gap:12px;padding:6px 10px 18px;margin-bottom:6px;border-bottom:1px solid rgb(255 255 255/.07)}
+body.in-admin .adbr img{width:34px;height:auto}
+body.in-admin .adbr b{font-size:15px;color:#fff;font-weight:700}
+body.in-admin .adbr small{font-size:12px;color:#7d8087}
+body.in-admin .adgrp{gap:1px;margin:0 0 8px}
+body.in-admin .adgrp small{display:block;padding:12px 12px 6px;font-size:11px;font-weight:600;letter-spacing:0;opacity:1;color:#6a6d74}
+body.in-admin .adnav button{display:flex;align-items:center;gap:11px;width:100%;min-height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#b3b5bb;font:500 14px/1 inherit;text-align:start;cursor:pointer}
+body.in-admin .adnav button svg{width:18px;height:18px;flex:none;opacity:.85}
+body.in-admin .adnav button span{flex:1}
+body.in-admin .adnav button.on{background:rgb(255 255 255/.09);color:#fff;font-weight:600}
+body.in-admin .adnav button.on::before{display:none}
+body.in-admin .adnav button.on svg{opacity:1;color:#fff}
+body.in-admin .adnav button em{font:600 11px/20px inherit;font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--a-red);color:#fff;text-align:center;font-variant-numeric:tabular-nums}
+@media (hover:hover){body.in-admin .adnav button:not(.on):hover{background:rgb(255 255 255/.05);color:#fff}}
+body.in-admin .adsel{display:none!important}
+/* main + topbar */
+body.in-admin .admain{padding:0 32px 56px;background:var(--a-bg);min-width:0}
+body.in-admin .admain>*:not(.adtb){max-width:1360px;margin-inline:auto}
+body.in-admin .adtb{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;height:64px;margin:0 -32px 28px;padding:0 32px;background:rgb(245 245 243/.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--a-bd)}
+body.in-admin .adtb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.in-admin .adtb-m{display:none;place-items:center;width:40px;height:40px;border:1px solid var(--a-bd);border-radius:10px;background:var(--a-card);color:var(--a-ink);cursor:pointer}
+body.in-admin .adtb-s{flex:1;max-width:440px;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;background:var(--a-card);border:1px solid var(--a-bd);border-radius:10px;color:var(--a-soft);transition:border-color .2s ease,box-shadow .2s ease}
+body.in-admin .adtb-s:focus-within{border-color:#c9c7c1;box-shadow:0 0 0 4px rgb(229 0 30/.08)}
+body.in-admin .adtb-s input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--a-ink);height:100%}
+body.in-admin .adtb-a{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+body.in-admin .adtb-b{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid var(--a-bd);border-radius:9px;background:var(--a-card);color:var(--a-ink);font:500 13.5px inherit;text-decoration:none;cursor:pointer}
+@media (hover:hover){body.in-admin .adtb-b:hover{background:var(--a-hov)}}
+body.in-admin .adtb-u{display:flex;align-items:center;gap:10px;padding-inline-start:10px;margin-inline-start:4px;border-inline-start:1px solid var(--a-bd)}
+body.in-admin .adtb-u i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#18181b;color:#fff;font:600 14px inherit;font-style:normal}
+body.in-admin .adtb-u span{display:grid;line-height:1.25}
+body.in-admin .adtb-u b{font-size:13.5px;font-weight:600;color:var(--a-ink)}
+body.in-admin .adtb-u small{font-size:12px;color:var(--a-mute)}
+/* page header */
+body.in-admin .adhd{margin-bottom:24px}
+body.in-admin .adcrumb{font-size:12.5px;color:var(--a-soft);margin-bottom:8px}
+body.in-admin .adhd h1{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.2px;margin:0;color:var(--a-ink)}
+body.in-admin .adhd p{font-size:14.5px;color:var(--a-mute);margin:6px 0 0}
+/* surfaces */
+body.in-admin .admain :is(.adc,.adkp,.kpi,.cmk,.ccard,.dtw,.adlist,.crmhead,.adbar,.adtw){background:var(--a-card);border:1px solid var(--a-bd);border-radius:14px;box-shadow:var(--a-sh)}
+body.in-admin .adc{padding:20px 22px}
+body.in-admin .adc h3{font-size:15px;font-weight:600;margin:0 0 14px;color:var(--a-ink)}
+/* KPIs */
+body.in-admin .adk{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin-bottom:20px}
+body.in-admin .adkp{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-areas:"l i" "v v";align-items:center;gap:10px 8px;padding:16px 18px;text-align:start;cursor:pointer;transition:border-color .2s ease,box-shadow .25s var(--eo),transform .25s var(--eo)}
+body.in-admin .adkp .aki{grid-area:i;width:30px;height:30px;margin:0;border-radius:8px;background:#f4f3f0;color:#55565c}
+body.in-admin .adkp .aki svg{width:16px;height:16px}
+body.in-admin .adkp small{grid-area:l;font-size:13px;color:var(--a-mute)}
+body.in-admin .adkp b{grid-area:v;white-space:nowrap;font-size:clamp(20px,1.7vw,26px);line-height:1.1;font-weight:700;color:var(--a-ink);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+@media (hover:hover){body.in-admin .adkp:hover{border-color:#d9d7d1;box-shadow:var(--a-sh2);transform:translateY(-1px)}}
+body.in-admin .adg2{gap:16px;margin-bottom:16px}
+/* attention list */
+body.in-admin .adal{gap:0}
+body.in-admin .adal li+li button{border-top:1px solid var(--a-bd2)}
+body.in-admin .adal button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 6px;border:0;border-radius:0;background:transparent;font:500 14px/1.4 inherit;color:var(--a-ink);text-align:start;cursor:pointer;transition:background-color .15s ease}
+body.in-admin .adal button i{flex:none;width:8px;height:8px;border-radius:50%;background:#c9c7c1}
+body.in-admin .adal button[data-f=pend] i{background:#f0a020}
+body.in-admin .adal button[data-f=unp] i{background:var(--a-red)}
+body.in-admin .adal span{margin-inline-start:auto;font-size:13px;font-weight:500;color:var(--a-soft);display:inline-flex;align-items:center;gap:4px}
+body.in-admin .adal span::after{content:"›";font-size:17px;line-height:1}
+:root[dir=rtl] body.in-admin .adal span::after{content:"‹"}
+@media (hover:hover){body.in-admin .adal button:hover{background:var(--a-hov)}body.in-admin .adal button:hover span{color:var(--a-ink)}}
+/* tables */
+body.in-admin .adlist{overflow:visible}
+body.in-admin .adlist .alh,body.in-admin .alh{position:sticky;top:64px;z-index:5;background:#fafaf8;border-bottom:1px solid var(--a-bd);border-radius:14px 14px 0 0;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--a-mute);padding:11px 18px}
+body.in-admin .adlist .alr{padding:14px 18px;border-top:0;border-bottom:1px solid var(--a-bd2);transition:background-color .15s ease}
+body.in-admin .adlist .alr:last-child{border-bottom:0;border-radius:0 0 14px 14px}
+@media (hover:hover){body.in-admin .adlist .alr:hover{background:#fbfbfa}}
+body.in-admin .alr b{font-weight:600;color:var(--a-ink)}
+body.in-admin .alr small{color:var(--a-soft)}
+body.in-admin .adwa{color:var(--a-mute);font-weight:500;font-variant-numeric:tabular-nums}
+@media (hover:hover){body.in-admin .adwa:hover{color:#128c4a}}
+body.in-admin .crmlink{font-weight:600;color:var(--a-ink)}
+/* action buttons */
+body.in-admin .c-act{display:flex!important;flex-wrap:nowrap;align-items:center;gap:4px;justify-content:flex-end}
+body.in-admin .adlist .ab,body.in-admin .abmore>summary{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid transparent;border-radius:9px;background:transparent;color:#5d5e63;cursor:pointer;list-style:none;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .16s var(--eo)}
+body.in-admin .abmore>summary::-webkit-details-marker{display:none}
+body.in-admin .adlist .ab svg,body.in-admin .abmore>summary svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){body.in-admin .adlist .ab:hover,body.in-admin .abmore>summary:hover{background:#f1f0ed;color:var(--a-ink)}}
+body.in-admin .adlist .ab.pri{background:#18181b;color:#fff;border-color:#18181b}
+@media (hover:hover){body.in-admin .adlist .ab.pri:hover{background:#2b2b30;color:#fff}}
+body.in-admin .adlist .ab.on{background:#e8f6ee;color:#128c4a}
+body.in-admin .adlist .ab.dng{color:#c8102e}
+body.in-admin .abmore{position:relative}
+body.in-admin .abmore[open]>summary{background:#f1f0ed;color:var(--a-ink)}
+body.in-admin .abm{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:30;min-width:190px;padding:6px;background:#fff;border:1px solid var(--a-bd);border-radius:12px;box-shadow:var(--a-sh2);display:grid;gap:2px;animation:ahIn .18s var(--eo) both}
+body.in-admin .abl{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 10px;border:0;border-radius:8px;background:transparent;font:500 14px inherit;color:var(--a-ink);text-align:start;cursor:pointer}
+body.in-admin .abl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;color:#6c6c72}
+body.in-admin .abl.dng,body.in-admin .abl.dng svg{color:#c8102e}
+@media (hover:hover){body.in-admin .abl:hover{background:#f4f3f0}}
+/* status + payment pills */
+body.in-admin .st{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;font-size:12.5px;font-weight:600;white-space:nowrap}
+body.in-admin .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+body.in-admin .st.confirmed{background:#e8f6ee;color:#137a43}
+body.in-admin .st.pending{background:#fff4e0;color:#a6650a}
+body.in-admin .st.waitlist{background:#eaf1fd;color:#2557b8}
+body.in-admin .st.cancelled{background:#f1f0ed;color:#77777c}
+body.in-admin .pchip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;background:#f4f3f0;color:#77777c}
+body.in-admin .pchip.on{background:#e8f6ee;color:#137a43}
+/* filter bar + quick tabs */
+body.in-admin .bkqt{gap:6px;margin-bottom:14px}
+body.in-admin .bkqt button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--a-bd);border-radius:18px;background:var(--a-card);color:var(--a-ink);font:500 13.5px inherit;cursor:pointer}
+body.in-admin .bkqt button em{font:600 11.5px/18px inherit;font-style:normal;min-width:18px;padding:0 6px;border-radius:9px;background:#f1f0ed;color:var(--a-mute);text-align:center;font-variant-numeric:tabular-nums}
+body.in-admin .bkqt button.on{background:#18181b;border-color:#18181b;color:#fff}
+body.in-admin .bkqt button.on em{background:rgb(255 255 255/.18);color:#fff}
+body.in-admin .adbar{padding:10px;gap:8px;margin-bottom:14px}
+body.in-admin .adbar :is(input,select){height:40px;border:1px solid var(--a-bd);border-radius:9px;background:#fff;padding:0 12px;font:inherit;font-size:14px;color:var(--a-ink)}
+body.in-admin .adbar input{flex:1;min-width:200px}
+body.in-admin .admain .btn{min-height:40px;border-radius:9px;font-size:14px;padding:0 16px}
+body.in-admin .admain .btn.sm{min-height:36px;padding:0 14px;font-size:13.5px}
+body.in-admin .admain .btn.line{background:#fff;color:var(--a-ink);border:1px solid var(--a-bd)}
+@media (hover:hover){body.in-admin .admain .btn.line:hover{background:var(--a-hov)}}
+/* mobile drawer */
+body.in-admin .adscrim{display:none}
+@media (max-width:980px){
+ body.in-admin .adw{grid-template-columns:1fr}
+ body.in-admin .adside{position:fixed!important;inset-block:0;inset-inline-start:0;z-index:70;width:min(290px,86vw);height:100dvh!important;padding:18px 12px!important;transform:translateX(105%);transition:transform .32s var(--eo);box-shadow:0 0 60px rgb(0 0 0/.3);display:flex!important;flex-direction:column;overflow-y:auto}
+ [dir=ltr] body.in-admin .adside,body.in-admin[dir=ltr] .adside{transform:translateX(-105%)}
+ body.in-admin .adw.navopen .adside{transform:none}
+ body.in-admin .adside .adnav{display:block!important}
+ body.in-admin .adbr{display:flex!important}
+ body.in-admin .adscrim{display:block;position:fixed;inset:0;z-index:65;background:rgb(0 0 0/.4);opacity:0;pointer-events:none;transition:opacity .25s var(--eo)}
+ body.in-admin .adw.navopen .adscrim{opacity:1;pointer-events:auto}
+ body.in-admin .adtb-m{display:grid}
+ body.in-admin .admain{padding:0 16px 40px}
+ body.in-admin .adtb{margin:0 -16px 20px;padding:0 16px;gap:8px}
+ body.in-admin .adtb-u span,body.in-admin #adtbsite span{display:none}
+ body.in-admin .adtb-u{border:0;padding:0;margin:0}
+ body.in-admin .adhd h1{font-size:23px}
+ body.in-admin .adlist .alh{display:none}
+}
+body.in-admin #ahdemo{inset-inline-start:auto!important;inset-inline-end:16px!important}
+@media (max-width:560px){body.in-admin #adtbl{display:none}body.in-admin .adtb-s{max-width:none}body.in-admin .adk{grid-template-columns:1fr 1fr}}
 </style>
 <footer><div class="wrap">
   <div class="fcols">
@@ -2419,6 +2560,9 @@ function svgBars(data,lg){if(lg==='ar')data=data.slice().reverse();const W=560,H
 function svgDonut(parts){const tot=parts.reduce((a,p)=>a+p.v,0)||1,R=54,C=2*Math.PI*R;let off=0;return `<svg viewBox="0 0 140 140" class="donut"><circle cx="70" cy="70" r="${R}" class="dt"/>${parts.map(p=>{const len=C*p.v/tot,s=`<circle cx="70" cy="70" r="${R}" stroke="${p.c}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" class="ds"/>`;off+=len;return s}).join('')}<text x="70" y="76" class="dv">${parts.reduce((a,p)=>a+p.v,0)}</text></svg>`}
 const AIC={inv:'M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6',dl:'M12 4v11M7 10l5 5 5-5M5 20h14',up:'M12 19V5M5 12l7-7 7 7',down:'M12 5v14M5 12l7 7 7-7',ok:'M5 12l5 5 9-10',x:'M6 6l12 12M18 6L6 18',undo:'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',cash:'M3 7h18v10H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 10v4M18 10v4',edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',eyeoff:'M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.6M6.6 6.6C3.8 8.5 2 12 2 12s3.5 6 10 6a9.6 9.6 0 0 0 4.4-1',copy:'M8 8h12v12H8zM4 16V4h12',trash:'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',img:'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 5M15.5 9.5a1.5 1.5 0 1 0 0-.01',cert:'M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5'};
 const ab=(k,label,attrs,cls='')=>`<button type="button" class="ab ${cls}" title="${esc(label)}" aria-label="${esc(label)}" ${attrs}><svg viewBox="0 0 24 24"><path d="${AIC[k]}"/></svg></button>`;
+document.addEventListener('click',e=>{document.querySelectorAll('details.abmore[open]').forEach(d=>{if(!d.contains(e.target)||e.target.closest('.abm button'))d.removeAttribute('open')})});
+const abL=(k,label,attrs,cls='')=>`<button type="button" class="abl ${cls}" ${attrs}><svg viewBox="0 0 24 24"><path d="${AIC[k]}"/></svg><span>${esc(label)}</span></button>`;
+const abMore=(items)=>`<details class="abmore"><summary class="ab" title="${L==='ar'?'المزيد':'More'}" aria-label="${L==='ar'?'المزيد':'More'}"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></summary><div class="abm">${items}</div></details>`;
 function renderAdmin(){const t=T[L],D=ADX[L],el=$('#v-admin');
  if(!isAdmin){el.innerHTML=`<h2 style="margin-top:30px">${t.adT}</h2><p class="lead">${t.adOnly}</p>`;return}
  if(!ADX.ar[atab])atab='over';
@@ -2452,7 +2596,7 @@ function renderAdmin(){const t=T[L],D=ADX[L],el=$('#v-admin');
  if(atab==='tr'){h+=`<div class="tbar adbar"><span class="adcnt">${trips.length}</span><button class="btn sm" id="newtr">${t.newTrip}</button></div><div class="adlist trl"><div class="alh"><span></span><span>${t.trip}</span><span>${t.date}</span><span>${T[L].fT.price}</span><span>${t.seats}</span><span>${L==='ar'?'الحالة':'Status'}</span><span>${t.actions}</span></div>${trips.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(x=>{const p=x.seats?Math.min(100,Math.round((+x.booked||0)/x.seats*100)):0,id=esc(x.id);return `<div class="alr">
    <span class="c-img">${imgOf(withExtra(x))}</span><div class="c-trip"><b>${esc(tx(x.t))}</b><small dir="ltr">${esc(x.code||'')}</small></div><div class="c-date"><small class="ml">${t.date}</small><span>${fmt(x.date)}</span></div><div class="c-tot"><small class="ml">${T[L].fT.price}</small><b>${esc(t.kd(x.price))}</b></div>
    <div class="c-seat"><small class="ml">${t.seats}</small>${x.seats?`<span>${esc(t.seatsOf(+x.booked||0,x.seats))}</span><div class="ob sm"><i style="width:${p}%" class="${p>=80?'hi':''}"></i></div>`:'—'}</div><div class="c-st"><span class="st ${x.pub===false?'cancelled':'confirmed'}">${x.pub===false?t.hidden:t.pub}</span></div>
-   <div class="c-act">${ab('grp',L==='ar'?'قائمة المسافرات':'Passenger list',`data-man="${id}"`)}${ab('edit',t.edit,`data-ed="${id}"`)}${ab('img',t.smBtn,`data-sm="${id}"`)}${ab(x.pub===false?'eye':'eyeoff',x.pub===false?D.pubOff:D.pubOn,`data-pubt="${id}"`)}${ab('copy',D.dup,`data-dup="${id}"`)}${ab('trash',t.del,`data-dl="${id}"`,'dng')}</div></div>`}).join('')}</div>`}
+   <div class="c-act">${ab('grp',L==='ar'?'قائمة المسافرات':'Passenger list',`data-man="${id}"`)}${ab('edit',t.edit,`data-ed="${id}"`)}${ab(x.pub===false?'eye':'eyeoff',x.pub===false?D.pubOff:D.pubOn,`data-pubt="${id}"`)}${abMore(abL('img',t.smBtn,`data-sm="${id}"`)+abL('copy',D.dup,`data-dup="${id}"`)+abL('trash',t.del,`data-dl="${id}"`,'dng'))}</div></div>`}).join('')}</div>`}
  if(atab==='soc'){h+=`<div class="adsoc">${trips.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(x=>`<button class="adst" data-sm="${esc(x.id)}"><span class="img">${imgOf(withExtra?withExtra(x):x)}</span><span class="tx"><b>${esc(tx(x.t))}</b><small>${fmt(x.date)}</small><em>${adIco('soc')}${D.design}</em></span></button>`).join('')}</div>`}
  if(atab==='rv'){h+=`<div class="tbar adbar"><button class="btn" id="newrv">${t.revAdd}</button></div><div id="rvform"></div><div class="tw adtw"><table class="stack"><thead><tr><th>${t.stars}</th><th>${t.name}</th><th>${t.trip}</th><th>${t.yourRev}</th><th>${t.date}</th><th>${t.actions}</th></tr></thead><tbody>${revsAll.slice().sort((a,b)=>((b.status==='pending')-(a.status==='pending'))||(b.date||'').localeCompare(a.date||'')).map(v=>{const x=trips.find(r=>r.id===v.trip),st=v.status==='pending'?'pending':v.status==='hidden'?'cancelled':'confirmed',k=`${esc(v._u)}|${esc(v.id)}`;return `<tr><td>${stars(v.stars)}</td><td>${esc(tx(v.name))} ${v.sample?`<span class="smp">${t.sampleTag}</span>`:''}<br><span class="st ${st}">${v.status==='pending'?D.rvPend:v.status==='hidden'?D.rvHid:D.rvOk}</span></td><td>${x?esc(tx(x.t)):''}</td><td>${esc(tx(v.text))}</td><td>${fmt(v.date)}</td><td><div class="acts">${v.status==='pending'||v.status==='hidden'?`<button class="btn sm" data-rs="ok" data-rk="${k}">${v.status==='pending'?D.approve:D.show}</button>`:`<button class="btn line sm" data-rs="hidden" data-rk="${k}">${D.hide}</button>`}<button class="btn line sm" data-rd="${k}">${t.del}</button></div></td></tr>`}).join('')}</tbody></table></div>`}
  if(atab==='mem'&&crmU){h+=crmView()}else if(atab==='mem'){const td0=today(),mN=members.length,mNew=members.filter(m=>m.joined&&Date.now()-m.joined<30*864e5).length,mUp=new Set(allBk.filter(b=>b.status!=='cancelled'&&(b.date||'')>=td0).map(b=>b._u)).size,mInc=members.filter(m=>!m.manual&&profMissing(m).length).length;h+=`<div class="kpis" style="margin-bottom:14px">${kpi(mN,L==='ar'?'إجمالي العملاء':'Total customers')}${kpi(mNew,L==='ar'?'جدد آخر 30 يوم':'New in 30 days','good')}${kpi(mUp,L==='ar'?'عندهم رحلات قادمة':'With upcoming trips','info')}${kpi(mInc,L==='ar'?'بروفايل ناقص':'Incomplete profiles','warn')}</div><div class="tbar adbar"><input id="mq" placeholder="${t.search}"><span class="adcnt">${members.length}</span><button class="btn sm" id="mnew">${D.addMem}</button></div><div class="adlist mml"><div class="alh"><span>${t.memberNo}</span><span>${t.name}</span><span>${t.phone}</span><span>${t.tierL}</span><span class="c">${t.tripsDone}</span><span>${t.since}</span><span>${t.actions}</span></div><div id="mtb">${members.map(m=>({m,n:memN(m),tr:memTier(m)})).sort((a,b)=>b.n-a.n).map(({m,n,tr})=>`<div class="alr" data-ms="${esc([m.name,m.phone,m.no,m.email].join(' ').toLowerCase())}">
@@ -2481,7 +2625,9 @@ function renderAdmin(){const t=T[L],D=ADX[L],el=$('#v-admin');
   <nav class="adnav">${NAVG.map(([g,ks])=>`<div class="adgrp"><small>${D[g]}</small>${ks.map(k=>`<button data-at="${k}" class="${atab===k?'on':''}">${adIco(k)}<span>${D[k]}</span>${k==='bk'&&pend?`<em>${pend}</em>`:''}${k==='msg'&&unread?`<em>${unread}</em>`:''}${k==='rv'&&revsAll.some(v=>v.status==='pending')?`<em>${revsAll.filter(v=>v.status==='pending').length}</em>`:''}${k==='agr'?(n=>n?`<em>${n}</em>`:'')(allBk.filter(b=>agrReq(b)&&!agrRec(b._u,b.ref)).length):''}${k==='tix'?(n=>n?`<em>${n}</em>`:'')(allBk.filter(b=>flReq(b)&&['sub','rev'].includes(tixState(b._u,b.ref))).length):''}</button>`).join('')}</div>`).join('')}</nav>
   <label class="adsel"><span>${D.panel}</span><select id="adsel">${NAVG.map(([g,ks])=>`<optgroup label="${esc(D[g])}">${ks.map(k=>`<option value="${k}" ${atab===k?'selected':''}>${esc(D[k])}${k==='bk'&&pend?` (${pend})`:''}${k==='msg'&&unread?` (${unread})`:''}</option>`).join('')}</optgroup>`).join('')}</select></label>
   <a class="adsite" href="#">${adIco('site')}<span>${D.site}</span></a><button type="button" class="adsite" id="pvdemo">${ico('pvu')}<span>${L==='ar'?'عرض كعميلة (تشبيهي)':'View as customer (demo)'}</span></button><button type="button" class="adsite" id="pvnew">${ico('pvu')}<span>${L==='ar'?'شكل التسجيل لمستخدمة جديدة':'New user sign-up'}</span></button><button type="button" class="adsite" id="pvguest">${ico('pvu')}<span>${L==='ar'?'عرض كزائرة بدون حساب':'View signed out'}</span></button></aside>
-  <main class="admain"><header class="adhd"><nav class="adcrumb" aria-label="breadcrumb"><span>${D.panel}</span><span>${esc(D[(NAVG.find(([g,ks])=>ks.includes(atab))||['gMain'])[0]])}</span>${atab==='mem'&&crmU?`<span>${esc(D[atab])}</span>`:''}</nav><h1>${atab==='mem'&&crmU?esc((members.find(z=>z._u===crmU)||{}).name||D[atab]):D[atab]}</h1><p>${atab==='mem'&&crmU?(L==='ar'?'ملف العميلة الكامل':'Customer 360 profile'):D[atab+'S']}</p></header>${h}</main></div>`;
+  <main class="admain"><div class="adtb"><button type="button" class="adtb-m" id="adtbm" aria-label="${L==='ar'?'القائمة':'Menu'}"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><form class="adtb-s" id="adtbs" role="search"><svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg><input id="adtbq" type="search" placeholder="${L==='ar'?'ابحثي عن حجز، اسم، أو رقم…':'Search bookings, names, numbers…'}" aria-label="${L==='ar'?'بحث':'Search'}"></form><div class="adtb-a"><a class="adtb-b" href="#" id="adtbsite"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>${L==='ar'?'عرض الموقع':'View site'}</span></a><button type="button" class="adtb-b" id="adtbl">${L==='ar'?'English':'عربي'}</button><span class="adtb-u"><i><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></i><span><b>${esc((me&&me.name)||(L==='ar'?'الإدارة':'Admin'))}</b><small>${L==='ar'?'مديرة الموقع':'Site admin'}</small></span></span></div></div><header class="adhd"><nav class="adcrumb" aria-label="breadcrumb"><span>${D.panel}</span><span>${esc(D[(NAVG.find(([g,ks])=>ks.includes(atab))||['gMain'])[0]])}</span>${atab==='mem'&&crmU?`<span>${esc(D[atab])}</span>`:''}</nav><h1>${atab==='mem'&&crmU?esc((members.find(z=>z._u===crmU)||{}).name||D[atab]):D[atab]}</h1><p>${atab==='mem'&&crmU?(L==='ar'?'ملف العميلة الكامل':'Customer 360 profile'):D[atab+'S']}</p></header>${h}</main><div class="adscrim" id="adscrim"></div></div>`;
+ {const w=el.querySelector('.adw'),tg=o=>{w.classList.toggle('navopen',o)};$('#adtbm').onclick=()=>tg(!w.classList.contains('navopen'));$('#adscrim').onclick=()=>tg(false);el.querySelectorAll('.adnav [data-at]').forEach(b=>b.addEventListener('click',()=>tg(false)));
+  $('#adtbl').onclick=()=>$('#lang')?.click();$('#adtbs').onsubmit=e=>{e.preventDefault();window._bq=$('#adtbq').value.trim();window._bst='';window._bpy='';window._btr='';atab='bk';crmU=null;renderAdmin();const q=$('#bq');if(q)q.dispatchEvent(new Event('input',{bubbles:true}))}}
  el.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{atab=b.dataset.at;crmU=null;editing=null;renderAdmin();scrollTo(0,0)});
  $('#pvdemo').onclick=()=>pvSet('demo');$('#pvguest').onclick=()=>pvSet('guest');$('#pvnew').onclick=()=>pvSet('new');
  $('#adsel').onchange=e=>{atab=e.target.value;editing=null;renderAdmin();scrollTo(0,0)};
@@ -2500,7 +2646,7 @@ function renderAdmin(){const t=T[L],D=ADX[L],el=$('#v-admin');
    <div class="c-tot"><small class="ml">${t.total}</small><b>${esc(t.kd(b.total))}</b>${b.promo?`<small dir="ltr">${esc(b.promo)} −${esc(b.disc||0)}%</small>`:''}</div>
    <div class="c-pay"><small>${esc(t.pay[b.pay]?.split(' — ')[0]||'')}</small><span class="pchip ${b.paid?'on':''}">${b.refunded?(L==='ar'?'مسترجع':'Refunded'):b.paid?D.paid:D.unpaid}</span></div>
    <div class="c-st"><span class="st ${esc(st)}">${esc(t.status[st]||st)}</span></div>
-   <div class="c-act">${st!=='confirmed'?ab('ok',t.confirm,`data-bs="confirmed" data-r="${k}"`,'pri'):''}${st!=='cancelled'?ab('x',t.cancel,`data-bs="cancelled" data-r="${k}"`):ab('undo',t.reopen,`data-bs="pending" data-r="${k}"`)}${ab('cash',L==='ar'?'الدفع':'Payment',`data-pyf="${k}"`,b.paid?'on':'')}${ab('wa',L==='ar'?'رسالة واتساب':'WhatsApp',`data-wa="${k}"`)}${ab('edit',t.edit,`data-be="${k}"`)}${ab('inv',L==='ar'?'الفاتورة':'Invoice',`data-binv="${k}"`)}${ab('dl',L==='ar'?'ملف الرحلة':'Trip file',`data-bdos="${k}"`)}</div></div>`}).join('')||`<p class="amu" style="padding:16px">—</p>`;
+   <div class="c-act">${st!=='confirmed'?ab('ok',t.confirm,`data-bs="confirmed" data-r="${k}"`,'pri'):''}${st!=='cancelled'?ab('x',t.cancel,`data-bs="cancelled" data-r="${k}"`):ab('undo',t.reopen,`data-bs="pending" data-r="${k}"`)}${ab('cash',L==='ar'?'الدفع':'Payment',`data-pyf="${k}"`,b.paid?'on':'')}${ab('wa',L==='ar'?'رسالة واتساب':'WhatsApp',`data-wa="${k}"`)}${abMore(abL('edit',t.edit,`data-be="${k}"`)+abL('inv',L==='ar'?'الفاتورة':'Invoice',`data-binv="${k}"`)+abL('dl',L==='ar'?'ملف الرحلة':'Trip file',`data-bdos="${k}"`))}</div></div>`}).join('')||`<p class="amu" style="padding:16px">—</p>`;
   $('#btb').querySelectorAll('[data-bs]').forEach(btn=>btn.onclick=()=>setStatus(btn.dataset.r,btn.dataset.bs,btn));
   $('#btb').querySelectorAll('[data-py]').forEach(btn=>btn.onclick=()=>setPaid(btn.dataset.r,btn.dataset.py==='1',btn));const fb=v=>{const [u,r]=v.split('|');return allBk.find(z=>z._u===u&&z.ref===r)};$('#btb').querySelectorAll('[data-pyf]').forEach(btn=>btn.onclick=()=>payForm(fb(btn.dataset.pyf)));$('#btb').querySelectorAll('[data-wa]').forEach(btn=>btn.onclick=()=>waForm(fb(btn.dataset.wa)));$('#btb').querySelectorAll('[data-bdos]').forEach(btn=>btn.onclick=()=>{const [u,r]=btn.dataset.bdos.split('|');dosView(allBk.find(z=>z._u===u&&z.ref===r))});$('#btb').querySelectorAll('[data-binv]').forEach(btn=>btn.onclick=()=>{const [u,r]=btn.dataset.binv.split('|');invView(allBk.find(z=>z._u===u&&z.ref===r))});$('#btb').querySelectorAll('[data-be]').forEach(btn=>btn.onclick=()=>{const [u,r]=btn.dataset.be.split('|');bkForm(allBk.find(z=>z._u===u&&z.ref===r))})};
   $('#bnew').onclick=()=>bkForm(null);
